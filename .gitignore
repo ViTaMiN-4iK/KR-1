@@ -48,9 +48,21 @@ Thumbs.db
 .env.local
 .env.*.local
 
+# Cursor AI context files
+PROJECT_CONTEXT.md
+.cursor/
+.cursorignore
+
+# Git hooks
+.githooks/
+
 # Elasticsearch data
 elasticsearch/data/
 elasticsearch/logs/
+
+# Security reports
+security/*.json
+security/*.html
 
 # Node (if used)
 node_modules/
