@@ -4,9 +4,9 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from ..models.alerts import Alert, AlertSeverity, AlertFilter, AlertAcknowledge
-from ..services.elasticsearch_client import ElasticsearchClient
-from ..api.dependencies import get_elasticsearch
+from ...models.alerts import Alert, AlertSeverity, AlertFilter, AlertAcknowledge
+from ...services.elasticsearch_client import ElasticsearchClient
+from ..dependencies import get_elasticsearch
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
 

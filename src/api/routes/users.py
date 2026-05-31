@@ -2,10 +2,10 @@
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 
-from ..models.events import UserEvent
-from ..services.elasticsearch_client import ElasticsearchClient
-from ..services.anomaly_detector import AnomalyDetector
-from ..api.dependencies import get_elasticsearch, get_anomaly_detector
+from ...models.events import UserEvent
+from ...services.elasticsearch_client import ElasticsearchClient
+from ...services.anomaly_detector import AnomalyDetector
+from ..dependencies import get_elasticsearch, get_anomaly_detector
 
 router = APIRouter(prefix="/users", tags=["users"])
 

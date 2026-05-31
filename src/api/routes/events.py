@@ -4,12 +4,12 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 
-from ..models.events import UserEvent, EventType, EventCreate, EventFilter
-from ..models.alerts import Alert
-from ..services.elasticsearch_client import ElasticsearchClient
-from ..services.anomaly_detector import AnomalyDetector
-from ..services.alerting import AlertingService
-from ..api.dependencies import get_elasticsearch, get_anomaly_detector, get_alerting_service
+from ...models.events import UserEvent, EventType, EventCreate, EventFilter
+from ...models.alerts import Alert
+from ...services.elasticsearch_client import ElasticsearchClient
+from ...services.anomaly_detector import AnomalyDetector
+from ...services.alerting import AlertingService
+from ..dependencies import get_elasticsearch, get_anomaly_detector, get_alerting_service
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -136,7 +136,7 @@ async def analyze_and_alert(
         risk_score = detector.calculate_risk_score(event, profile)
 
         # Check if risk is above threshold
-        from ..config import settings
+        from ...config import settings
         threshold = settings.anomaly_detection.thresholds.medium
 
         if risk_score >= threshold:

@@ -2,9 +2,9 @@
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 
-from ..models.alerts import WebhookConfig, WebhookCreate
-from ..services.alerting import AlertingService
-from ..api.dependencies import get_alerting_service
+from ...models.alerts import WebhookConfig, WebhookCreate
+from ...services.alerting import AlertingService
+from ..dependencies import get_alerting_service
 
 router = APIRouter(prefix="/webhooks", tags=["webhooks"])
 
