@@ -1,0 +1,221 @@
+{
+  "version": "8.12.0",
+  "objects": [
+    {
+      "id": "ueba-dashboard-overview",
+      "type": "dashboard",
+      "attributes": {
+        "title": "UEBA System - Overview Dashboard",
+        "description": "Overview of user behavior and anomalies",
+        "panelsJSON": [
+          {
+            "gridData": {
+              "x": 0,
+              "y": 0,
+              "w": 24,
+              "h": 8,
+              "i": "1"
+            },
+            "type": "visualization",
+            "title": "Events by Type",
+            "embeddableConfig": {
+              "visState": {
+                "title": "Events by Type",
+                "type": "pie",
+                "aggs": [
+                  {
+                    "type": "terms",
+                    "field": "event_type",
+                    "params": {}
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "gridData": {
+              "x": 24,
+              "y": 0,
+              "w": 24,
+              "h": 8,
+              "i": "2"
+            },
+            "type": "visualization",
+            "title": "Alerts by Severity",
+            "embeddableConfig": {
+              "visState": {
+                "title": "Alerts by Severity",
+                "type": "pie",
+                "aggs": [
+                  {
+                    "type": "terms",
+                    "field": "severity",
+                    "params": {}
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "gridData": {
+              "x": 0,
+              "y": 8,
+              "w": 48,
+              "h": 10,
+              "i": "3"
+            },
+            "type": "visualization",
+            "title": "Event Timeline",
+            "embeddableConfig": {
+              "visState": {
+                "title": "Event Timeline",
+                "type": "line",
+                "aggs": [
+                  {
+                    "type": "date_histogram",
+                    "field": "timestamp",
+                    "params": {
+                      "interval": "auto"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "timeRestore": true,
+        "timeTo": "now",
+        "timeFrom": "now-24h",
+        "refreshInterval": {
+          "value": 60000,
+          "pause": false
+        }
+      }
+    },
+    {
+      "id": "ueba-dashboard-anomalies",
+      "type": "dashboard",
+      "attributes": {
+        "title": "UEBA System - Anomaly Detection",
+        "description": "Detailed view of detected anomalies",
+        "panelsJSON": [
+          {
+            "gridData": {
+              "x": 0,
+              "y": 0,
+              "w": 24,
+              "h": 8,
+              "i": "1"
+            },
+            "type": "visualization",
+            "title": "High Risk Events",
+            "embeddableConfig": {
+              "visState": {
+                "title": "High Risk Events",
+                "type": "metric",
+                "aggs": [
+                  {
+                    "type": "filter",
+                    "query": {
+                      "range": {
+                        "risk_score": {
+                          "gte": 0.7
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "gridData": {
+              "x": 24,
+              "y": 0,
+              "w": 24,
+              "h": 8,
+              "i": "2"
+            },
+            "type": "visualization",
+            "title": "Anomaly Types Distribution",
+            "embeddableConfig": {
+              "visState": {
+                "title": "Anomaly Types Distribution",
+                "type": "pie",
+                "aggs": [
+                  {
+                    "type": "terms",
+                    "field": "anomaly_type",
+                    "params": {}
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "gridData": {
+              "x": 0,
+              "y": 8,
+              "w": 48,
+              "h": 12,
+              "i": "3"
+            },
+            "type": "search",
+            "title": "Recent Alerts",
+            "embeddableConfig": {
+              "columns": ["user_id", "severity", "anomaly_type", "risk_score", "timestamp"],
+              "sort": [["timestamp", "desc"]]
+            }
+          }
+        ],
+        "timeRestore": true,
+        "timeTo": "now",
+        "timeFrom": "now-24h",
+        "refreshInterval": {
+          "value": 30000,
+          "pause": false
+        }
+      }
+    },
+    {
+      "id": "ueba-search-alerts",
+      "type": "search",
+      "attributes": {
+        "title": "All Alerts",
+        "description": "Search all security alerts",
+        "columns": ["alert_id", "user_id", "severity", "anomaly_type", "risk_score", "timestamp", "acknowledged"],
+        "sort": [["timestamp", "desc"]],
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": {
+            "index": "ueba_alerts",
+            "query": {
+              "query": "",
+              "language": "kuery"
+            },
+            "filter": []
+          }
+        }
+      }
+    },
+    {
+      "id": "ueba-search-events",
+      "type": "search",
+      "attributes": {
+        "title": "All Events",
+        "description": "Search all user events",
+        "columns": ["event_id", "user_id", "event_type", "action", "ip_address", "timestamp"],
+        "sort": [["timestamp", "desc"]],
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": {
+            "index": "ueba_events",
+            "query": {
+              "query": "",
+              "language": "kuery"
+            },
+            "filter": []
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Security reports directory
+bandit_report.json
+safety_report.json
+pip_audit.json
